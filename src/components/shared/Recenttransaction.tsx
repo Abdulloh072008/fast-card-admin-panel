@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "../../components/ui/badge";
 
 const transactions = [
   { name: "Jagarnath S.", date: "24.05.2023", amount: "$124.97", status: "Paid" },

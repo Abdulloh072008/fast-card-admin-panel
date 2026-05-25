@@ -1,15 +1,15 @@
 "use client";
 
+import { Upload } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Upload } from "lucide-react";
-import { addCategory, getCategories } from "../../api/categoryAPI";
-import type { AppDispatch } from "../../store/store";
 import { toast } from "sonner";
+import { addCategory } from "../../api/categoryAPI";
+import { Button } from "../../components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../../components/ui/dialog";
+import { Input } from "../../components/ui/input";
+import { Label } from "../../components/ui/label";
+import type { AppDispatch } from "../../store/store";
 
 interface AddCategoryDialogProps {
   open: boolean;

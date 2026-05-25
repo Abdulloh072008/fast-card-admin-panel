@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { Eye, EyeOff, ShoppingCart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import { Label } from "../../components/ui/label";
 import { axiosRequest } from "../../utils/token";
 import { toast } from "sonner";
 
@@ -29,11 +29,9 @@ export default function FastcartLogin() {
         validationSchema,
         onSubmit: async (values, { setSubmitting }) => {
             try {
-                // Step 1: get all user profiles
                 const res = await axiosRequest.get("/api/UserProfile/get-user-profiles");
                 const profiles = res.data?.data?.userProfiles ?? [];
 
-                // Step 2: find the user by email
                 const user = profiles.find(
                     (u) => u.email.toLowerCase() === values.email.toLowerCase()
                 );
@@ -45,7 +43,6 @@ export default function FastcartLogin() {
                     return;
                 }
 
-                // Step 3: check roles
                 const roles = user.userRoles?.map((r) => r.name) ?? [];
                 const isAdmin = roles.some((r) => ADMIN_ROLES.includes(r));
 
@@ -56,7 +53,6 @@ export default function FastcartLogin() {
                     return;
                 }
 
-                // Step 4: admin confirmed — go to dashboard
                 toast.success("Welcome back!", {
                     description: `Logged in as ${user.firstName || user.userName}.`,
                 });

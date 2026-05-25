@@ -98,7 +98,7 @@ const Addproducts = () => {
             categoryId: categoryId,
             brandId: brandId,
             colorId: colorId,
-            subCategoryId: 1, // Assuming a default if not selectable
+            subCategoryId: 1, 
           };
           const res = await dispatch(updateProduct(payload));
           if (updateProduct.fulfilled.match(res)) {
@@ -122,7 +122,7 @@ const Addproducts = () => {
           data.append("SubCategoryId", "1");
           
           if (images.length > 0) {
-            images.forEach((img) => data.append("Images", img)); // Use 'Images' plural
+            images.forEach((img) => data.append("Images", img));
           }
 
           const res = await dispatch(addProduct(data));
@@ -136,7 +136,7 @@ const Addproducts = () => {
         toast.error("Something went wrong");
       }
     },
-  });
+  }); 
 
   useEffect(() => {
     dispatch(getCategories());

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ArrowRight } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "../../components/ui/skeleton";
 import { getProducts, type Product } from "../../api/productAPI";
 import type { AppDispatch, RootState } from "../../store/store";
 import { Link } from "react-router-dom";
