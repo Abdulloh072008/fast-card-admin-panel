@@ -1,73 +1,220 @@
-# React + TypeScript + Vite
+# Admin Panel Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive **Admin Dashboard** built with **React, TypeScript, Vite, Redux Toolkit, and Shadcn/UI**.  
+This project is designed for managing products, categories, brands, and orders in an e-commerce system.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Preview
 
-## React Compiler
+The admin panel includes:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Authentication / Login Flow
+- Dashboard Analytics
+- Orders Management
+- Products CRUD
+- Categories Management
+- Brands Management
+- Responsive Sidebar Navigation
+- Modern UI Components
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Authentication
+- Admin login page
+- Protected routes
+- Token-based authentication
+- Persistent login session
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Dashboard
+- Sales overview
+- Statistics cards
+- Charts & analytics
+- Quick access navigation
+
+---
+
+## Orders Management
+- View all orders
+- Order details page
+- Order status handling
+- Search & filtering
+
+---
+
+## Products Management
+- Create product
+- Update product
+- Delete product
+- Product detail page
+- Product image upload
+- Pagination support
+- Search & filters
+
+---
+
+## Categories Management
+- Add categories
+- Edit categories
+- Delete categories
+- Dynamic category listing
+
+---
+
+## Brands Management
+- Create brands
+- Update brands
+- Delete brands
+- Brand image support
+
+---
+
+# Tech Stack
+
+## Frontend
+- React
+- TypeScript
+- Vite
+
+## State Management
+- Redux Toolkit
+- Redux Thunk
+
+## Styling
+- Tailwind CSS
+- Shadcn/UI
+
+## Routing
+- React Router DOM
+
+## Icons
+- Lucide React
+
+## HTTP Requests
+- Axios
+
+---
+
+# Folder Structure
+
+```bash
+src/
+│
+├── components/
+│   ├── shared/
+│   └── ui/
+│
+├── pages/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── orders/
+│   ├── products/
+│   ├── categories/
+│   └── brands/
+│
+├── redux/
+│   ├── store.ts
+│   ├── slices/
+│   └── thunk/
+│
+├── routes/
+├── utils/
+└── assets/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repository-link>
 ```
+
+Go into the project folder:
+
+```bash
+cd admin-panel
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+# Build for Production
+
+```bash
+npm run build
+```
+
+---
+
+# Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_BASE_URL=your_api_url
+```
+
+---
+
+# Future Improvements
+
+- Dark Mode
+- i18n (Multi-language support)
+- Role-based permissions
+- Real-time notifications
+- Advanced analytics
+- Export reports
+- Drag & drop uploads
+
+---
+
+# Screens Included
+
+- Login Page
+- Dashboard
+- Orders Table
+- Product Table
+- Product Details
+- Categories CRUD
+- Brands CRUD
+
+---
+
+# Goals of This Project
+
+This project was built to practice and improve skills in:
+
+- React Architecture
+- TypeScript
+- Redux Toolkit
+- CRUD Operations
+- API Integration
+- Admin Dashboard Design
+- State Management
+- Authentication Systems
+
+---
+
+# Author
+
+Built with React + TypeScript + Vite.

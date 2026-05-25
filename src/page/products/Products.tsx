@@ -31,6 +31,7 @@ import { MoreHorizontal, Plus, Search, Trash2, Edit2, ChevronLeft, ChevronRight 
 import { toast } from "sonner";
 import { Badge } from "../../components/ui/badge";
 import type { AppDispatch, RootState } from "../../store/store";
+import { getImageUrl } from "../../utils/image";
 
 const Products = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -43,7 +44,6 @@ const Products = () => {
   const [isBulkDeleteDialogOpen, setIsBulkDeleteDialogOpen] = useState(false);
   const [productToDelete, setProductToDelete] = useState<number | null>(null);
 
-  // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
@@ -55,7 +55,6 @@ const Products = () => {
     p.productName.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Pagination Logic
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -170,7 +169,7 @@ const Products = () => {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <img
-                        src={product.image || "https://placehold.co/40x40?text=No+Img"}
+                        src={getImageUrl(product.image) || "https://placehold.co/40x40?text=No+Img"}
                         alt={product.productName}
                         className="w-10 h-10 rounded object-cover border"
                       />

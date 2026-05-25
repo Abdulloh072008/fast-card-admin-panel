@@ -5,14 +5,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getProducts, type Product } from "../../api/productAPI";
 import type { AppDispatch, RootState } from "../../store/store";
 import { Link } from "react-router-dom";
+import { getImageUrl } from "../../utils/image";
 
-const IMAGE_BASE = "https://fastcard-1-o23z.onrender.com/uploads/";
 const FALLBACK = "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=80&q=60";
-
-function getImageUrl(image: string) {
-    if (image.startsWith("http")) return image;
-    return `${IMAGE_BASE}${image}`;
-}
 
 function ProductRow({ product }: { product: Product }) {
     const sales = product.price * product.quantity;

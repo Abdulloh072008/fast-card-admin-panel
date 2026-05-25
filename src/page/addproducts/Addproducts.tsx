@@ -44,6 +44,8 @@ const validationSchema = Yup.object({
   quantity: Yup.number().min(0).required("Required"),
 });
 
+import { getImageUrl } from "../../utils/image";
+
 const Addproducts = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
@@ -445,7 +447,7 @@ const Addproducts = () => {
               <div className="grid grid-cols-2 gap-4">
                 {imagePreviews.map((src, idx) => (
                   <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border">
-                    <img src={src} alt="Preview" className="w-full h-full object-cover" />
+                    <img src={getImageUrl(src)} alt="Preview" className="w-full h-full object-cover" />
                     <button onClick={() => removeImage(idx)} className="absolute top-1 right-1 bg-white/80 rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <X className="w-4 h-4 text-red-600" />
                     </button>

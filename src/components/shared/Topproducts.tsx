@@ -1,3 +1,5 @@
+import { getImageUrl } from "../../utils/image";
+
 const topProducts = [
   {
     name: "Men Divy Hoodie",
@@ -49,7 +51,7 @@ export default function TopProductsByUnits() {
               <td className="py-2.5">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src={p.img}
+                    src={getImageUrl(p.img)}
                     alt={p.name}
                     className="w-8 h-8 rounded-lg object-cover bg-gray-100 shrink-0"
                   />
