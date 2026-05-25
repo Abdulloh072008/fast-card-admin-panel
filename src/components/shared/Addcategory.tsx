@@ -51,6 +51,7 @@ export function AddCategoryDialog({ open, onOpenChange }: AddCategoryDialogProps
         toast.error(res.payload as string || "Failed to add category");
       }
     } catch (error) {
+      console.error(error);
       toast.error("An error occurred");
     } finally {
       setIsSubmitting(false);
